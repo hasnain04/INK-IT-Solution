@@ -1,0 +1,143 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+:root {
+  color-scheme: dark;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+html,
+body {
+  /* Never allow sideways scrolling; clip keeps sticky positioning intact. */
+  overflow-x: clip;
+}
+body {
+  -webkit-tap-highlight-color: transparent;
+  background: #100d0b;
+  color: #fff9f4;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+/* Focused fields scroll clear of the fixed header and the phone tab bar. */
+input,
+textarea,
+select {
+  scroll-margin-top: 96px;
+  scroll-margin-bottom: 96px;
+}
+::selection {
+  background: rgba(242, 106, 33, 0.4);
+  color: #ffffff;
+}
+:focus-visible {
+  outline: 2px solid #f26a21;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+/* Faint technical grid used behind hero areas. */
+.tech-grid {
+  background-image:
+    linear-gradient(rgba(191, 176, 164, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(191, 176, 164, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
+}
+/* AI Highlight gradient — reserved for selected headline words. */
+.text-gradient {
+  background: linear-gradient(90deg, #ffb547 0%, #f26a21 55%, #d94f16 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Primary gradient — CTA fills. Pair with dark umber text for contrast. */
+.bg-brand-gradient {
+  background-image: linear-gradient(100deg, #f26a21 0%, #f5a623 100%);
+}
+.bg-brand-gradient-hover {
+  background-image: linear-gradient(100deg, #d94f16 0%, #f26a21 100%);
+}
+/* Slow-drifting warm glow used behind hero and AI areas. */
+@keyframes warm-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-3%, 2%, 0) scale(1.06);
+  }
+}
+.warm-drift {
+  animation: warm-drift 18s ease-in-out infinite;
+}
+/* Sound toggle equaliser — bars bounce only while music is actually playing. */
+@keyframes sound-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.sound-bar {
+  transform-origin: bottom;
+  transform: scaleY(0.35);
+}
+.sound-bar-live {
+  animation: sound-bar 0.9s ease-in-out infinite;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+/*
+ * Phone section rhythm. Sections are authored with desktop-first vertical
+ * padding (py-20 / py-24 / pb-20); on phones that reads as dead space, so the
+ * same utilities resolve to a tighter, app-like rhythm below the md breakpoint.
+ * md: overrides are untouched.
+ */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 80px;
+  }
+  .py-20 {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+  .py-24 {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+  .pb-20 {
+    padding-bottom: 3.5rem;
+  }
+  .pb-16 {
+    padding-bottom: 3rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
